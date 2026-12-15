@@ -634,6 +634,7 @@ p { margin: 0 0 1em; }
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 30%;
   transition: transform 0.3s ease;
 }
 .gallery-item:hover img { transform: scale(1.04); }
@@ -687,4 +688,9 @@ p { margin: 0 0 1em; }
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-item img { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .lightbox { grid-template-columns: 44px minmax(0, 1fr) 44px; padding: 16px 0; background: rgba(20, 10, 30, 0.97); }
+  .lightbox button { width: 40px; height: 40px; font-size: 1.6rem; }
 }

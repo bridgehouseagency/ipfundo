@@ -73,6 +73,14 @@
     }
   }
 
+  // Hide filter buttons for programs that have no photos yet
+  Array.prototype.forEach.call(buttons, function (b) {
+    var f = b.getAttribute("data-filter");
+    if (f !== "all" && !items.some(function (el) { return el.getAttribute("data-program") === f; })) {
+      b.hidden = true;
+    }
+  });
+
   Array.prototype.forEach.call(buttons, function (b) {
     b.addEventListener("click", function () {
       Array.prototype.forEach.call(buttons, function (x) {

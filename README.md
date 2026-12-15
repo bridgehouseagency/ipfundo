@@ -27,3 +27,5 @@ The contact form opens the visitor's email app with the message addressed to ipf
 ```
 
 `data-program` is one of: `ageing`, `generations`, `children`, `women`, `rights`, `diaspora`, `environment`.
+
+Photos are resized to at most 1600px and have their hidden metadata (such as GPS location) removed before being added.
