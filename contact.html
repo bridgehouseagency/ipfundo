@@ -70,6 +70,10 @@
         <div class="form-card">
           <h3>Send Us a Message</h3>
           <form id="contact-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="hp">Leave this empty</label>
+              <input id="hp" name="_honey" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <div class="form-row">
               <div class="field">
                 <label for="name">Full name</label>
@@ -101,7 +105,7 @@
               <textarea id="message" name="message" required></textarea>
             </div>
             <button class="btn btn-purple" type="submit">Send Message</button>
-            <p class="form-note" id="form-status" role="status">Sending opens your email app with your message addressed to ipfundo@gmail.com.</p>
+            <p class="form-note" id="form-status" role="status" aria-live="polite">Your message will be sent directly to ipfundo@gmail.com.</p>
           </form>
         </div>
       </div>

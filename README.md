@@ -12,7 +12,15 @@ Shared styles are in `css/style.css`, the menu and form script in `js/main.js`, 
 
 To view it, open `index.html` in a browser. To publish it, upload the whole folder to any static host (GitHub Pages, Netlify, cPanel, etc.).
 
-The contact form opens the visitor's email app with the message addressed to ipfundo@gmail.com, as the site has no server.
+## Contact form
+
+The contact form sends messages to ipfundo@gmail.com through FormSubmit (https://formsubmit.co), a free form-to-email service; no account or server is needed.
+
+**One-time activation:** the first time the form is used on the live website, FormSubmit sends an email to ipfundo@gmail.com with an **Activate Form** button. Click it once; after that every message is delivered. (Check the spam folder if it doesn't arrive.)
+
+After activation, FormSubmit also gives a random address alias. You can replace `ipfundo@gmail.com` in `js/main.js` (`ORG_EMAIL`) with that alias to keep the email address out of the page's code.
+
+If sending ever fails, visitors are shown the email address and a link to write from their own email app.
 
 ## Adding photos to the gallery
 

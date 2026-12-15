@@ -13,38 +13,83 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Contact form: the site is static, so the form opens the visitor's
-  // email app with the message filled in, addressed to the organization.
+  // Contact form: messages are delivered to ipfundo@gmail.com through
+  // FormSubmit (https://formsubmit.co), a free form-to-email service.
+  // If sending fails, the visitor can fall back to their own email app.
+  var ORG_EMAIL = "ipfundo@gmail.com";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + ORG_EMAIL;
+
   var form = document.getElementById("contact-form");
   if (form) {
+    var status = document.getElementById("form-status");
+    var button = form.querySelector('button[type="submit"]');
+
+    function setStatus(text, kind) {
+      status.textContent = text;
+      status.className = "form-note" + (kind ? " " + kind : "");
+    }
+
+    function mailtoLink(subject, body) {
+      return "mailto:" + ORG_EMAIL + "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
+      // Hidden field that only spam bots fill in
+      if (form.elements["_honey"] && form.elements["_honey"].value) return;
+
       var name = form.elements["name"].value.trim();
       var email = form.elements["email"].value.trim();
       var phone = form.elements["phone"].value.trim();
       var topic = form.elements["topic"].value;
       var message = form.elements["message"].value.trim();
+      var subject = "[Website] " + topic + " from " + name;
 
-      var subject = "[" + topic + "] Message from " + name;
-      var body =
-        message +
-        "\n\n---\nName: " + name +
-        "\nEmail: " + email +
-        (phone ? "\nPhone: " + phone : "") +
-        "\nTopic: " + topic;
+      button.disabled = true;
+      button.textContent = "Sending...";
+      setStatus("Sending your message...", "");
 
-      window.location.href =
-        "mailto:ipfundo@gmail.com?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
-
-      var status = document.getElementById("form-status");
-      if (status) {
-        status.textContent =
-          "Your email app should now open with your message. If it does not, please write to ipfundo@gmail.com directly.";
-      }
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          phone: phone || "Not given",
+          topic: topic,
+          message: message,
+          _subject: subject,
+          _replyto: email,
+          _template: "table",
+          _captcha: "false"
+        })
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
+          });
+        })
+        .then(function () {
+          form.reset();
+          setStatus("Thank you, " + name + ". Your message has been sent to IPFUNDO IWACU. We will reply to " + email + " as soon as we can.", "success");
+        })
+        .catch(function () {
+          var body = message + "\n\n---\nName: " + name + "\nEmail: " + email +
+            (phone ? "\nPhone: " + phone : "") + "\nTopic: " + topic;
+          status.className = "form-note error";
+          status.textContent = "Sorry, your message could not be sent right now. Please email us at " + ORG_EMAIL + " or ";
+          var a = document.createElement("a");
+          a.href = mailtoLink(subject, body);
+          a.textContent = "open it in your email app";
+          status.appendChild(a);
+          status.appendChild(document.createTextNode("."));
+        })
+        .then(function () {
+          button.disabled = false;
+          button.textContent = "Send Message";
+        });
     });
   }
 })();
