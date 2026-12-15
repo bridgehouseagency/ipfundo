@@ -51,6 +51,28 @@
       button.textContent = "Sending...";
       setStatus("Sending your message...", "");
 
+      var body = message + "\n\n---\nName: " + name + "\nEmail: " + email +
+        (phone ? "\nPhone: " + phone : "") + "\nTopic: " + topic;
+
+      function showError(text) {
+        status.className = "form-note error";
+        status.textContent = text + " You can also email us at " + ORG_EMAIL + " or ";
+        var a = document.createElement("a");
+        a.href = mailtoLink(subject, body);
+        a.textContent = "open your message in your email app";
+        status.appendChild(a);
+        status.appendChild(document.createTextNode("."));
+      }
+
+      // The form service only accepts messages from a real website address,
+      // not from a page opened as a file on a computer.
+      if (location.protocol === "file:") {
+        showError("The form can only send messages from the live website, not from a file opened on this computer.");
+        button.disabled = false;
+        button.textContent = "Send Message";
+        return;
+      }
+
       fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -66,25 +88,29 @@
           _captcha: "false"
         })
       })
-        .then(function (res) {
-          return res.json().then(function (data) {
-            if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
-          });
-        })
-        .then(function () {
-          form.reset();
-          setStatus("Thank you, " + name + ". Your message has been sent to IPFUNDO IWACU. We will reply to " + email + " as soon as we can.", "success");
-        })
-        .catch(function () {
-          var body = message + "\n\n---\nName: " + name + "\nEmail: " + email +
-            (phone ? "\nPhone: " + phone : "") + "\nTopic: " + topic;
-          status.className = "form-note error";
-          status.textContent = "Sorry, your message could not be sent right now. Please email us at " + ORG_EMAIL + " or ";
-          var a = document.createElement("a");
-          a.href = mailtoLink(subject, body);
-          a.textContent = "open it in your email app";
-          status.appendChild(a);
-          status.appendChild(document.createTextNode("."));
+        .then(
+          function (res) {
+            return res.json().then(
+              function (data) { return { ok: res.ok, data: data || {} }; },
+              function () { return { ok: res.ok, data: {} }; }
+            );
+          },
+          function () { return { network: true }; }
+        )
+        .then(function (r) {
+          var msg = String((r.data && r.data.message) || "");
+          if (r.network) {
+            showError("Sorry, we could not connect to the message service. Please check your internet connection and try again.");
+          } else if (r.ok && String(r.data.success) === "true") {
+            form.reset();
+            setStatus("Thank you, " + name + ". Your message has been sent to IPFUNDO IWACU. We will reply to " + email + " as soon as we can.", "success");
+          } else if (/activat/i.test(msg)) {
+            // First use of the form: FormSubmit emails an activation link
+            // to the organization instead of delivering this message.
+            showError("This form is being set up and your message was not delivered yet. An activation email has been sent to " + ORG_EMAIL + ": click “Activate Form” in it, then send your message again.");
+          } else {
+            showError("Sorry, your message could not be sent right now" + (msg ? " (" + msg + ")" : "") + ".");
+          }
         })
         .then(function () {
           button.disabled = false;
