@@ -694,3 +694,32 @@ p { margin: 0 0 1em; }
   .lightbox { grid-template-columns: 44px minmax(0, 1fr) 44px; padding: 16px 0; background: rgba(20, 10, 30, 0.97); }
   .lightbox button { width: 40px; height: 40px; font-size: 1.6rem; }
 }
+
+/* ---------- Photos on pages ---------- */
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 8px;
+}
+.photo-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.photo-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 24px 0; }
+.photo-row .photo { margin-top: 0; }
+.hero-photo {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 6px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 760px) {
+  .photo-row, .photo-row.two { grid-template-columns: 1fr; }
+}
