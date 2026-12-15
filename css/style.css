@@ -591,3 +591,100 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* ---------- Gallery ---------- */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.gallery-filters button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--purple-dark);
+  cursor: pointer;
+}
+.gallery-filters button:hover { border-color: var(--purple); }
+.gallery-filters button.active { background: var(--purple); border-color: var(--purple); color: var(--white); }
+.gallery-filters button:focus-visible,
+.gallery-item:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  margin: 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+}
+.gallery-item[hidden] { display: none; }
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-item figcaption {
+  padding: 12px 16px 14px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.gallery-empty {
+  text-align: center;
+  padding: 48px 24px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 10, 30, 0.92);
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: center;
+  padding: 24px 8px;
+}
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; text-align: center; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 80vh;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.lightbox figcaption { color: #f1e9f7; margin-top: 12px; }
+.lightbox button {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border: 0;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  justify-self: center;
+}
+.lightbox button:hover { background: rgba(255, 255, 255, 0.25); }
+.lightbox .lb-close { position: absolute; top: 16px; right: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img { transition: none; }
+}

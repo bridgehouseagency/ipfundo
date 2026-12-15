@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | IPFUNDO IWACU Organization</title>
+  <meta name="description" content="Photos from IPFUNDO IWACU Organization's projects with families and communities in Rwanda.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="IPFUNDO IWACU Organization logo" width="213" height="142">
+        <span class="brand-text">IPFUNDO IWACU<small>A better world from a better family</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" style="color:#ffd59a">Gallery</span>
+        <h1>Our Work in Pictures</h1>
+        <p>Moments from IPFUNDO IWACU's projects with families and communities across every generation.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-filters" role="group" aria-label="Filter photos by program">
+          <button type="button" class="active" data-filter="all">All</button>
+          <button type="button" data-filter="ageing">Health &amp; Active Ageing</button>
+          <button type="button" data-filter="generations">Generations &amp; Culture</button>
+          <button type="button" data-filter="children">Children &amp; Youth</button>
+          <button type="button" data-filter="women">Women &amp; Livelihoods</button>
+          <button type="button" data-filter="rights">Rights &amp; Protection</button>
+          <button type="button" data-filter="diaspora">Diaspora Families</button>
+          <button type="button" data-filter="environment">Green Families</button>
+        </div>
+
+        <!--
+          HOW TO ADD A PHOTO
+          1. Put the photo file in the folder images/gallery/
+          2. Copy one <figure> block below and change:
+             - data-program: ageing, generations, children, women, rights, diaspora or environment
+             - src: the photo's file name
+             - alt: a short description of what the photo shows
+             - figcaption: the caption visitors will read
+          Example:
+          <figure class="gallery-item" data-program="children">
+            <img src="images/gallery/ecd-centre-class.jpg" alt="Children playing with blocks at Duhinduke ECD Centre" loading="lazy">
+            <figcaption>Play-based learning at Duhinduke ECD Centre</figcaption>
+          </figure>
+        -->
+        <div class="gallery-grid" id="gallery-grid">
+        </div>
+
+        <p class="gallery-empty" id="gallery-empty" hidden>Photos from our projects are coming soon.</p>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="lb-close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-prev" aria-label="Previous photo">&lsaquo;</button>
+      <figure>
+        <img id="lb-img" alt="">
+        <figcaption id="lb-cap"></figcaption>
+      </figure>
+      <button type="button" class="lb-next" aria-label="Next photo">&rsaquo;</button>
+    </div>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Be Part of the Next Picture</h2>
+        <p>Whether you are a community member, development partner, volunteer, donor or organization interested in collaboration, we welcome opportunities to work together.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="contact.html">Contact Us</a>
+          <a class="btn btn-outline" href="programs.html">See Our Programs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="images/logo.png" alt="IPFUNDO IWACU Organization logo" width="213" height="142">
+          <p class="footer-tagline">A Better World Begins with Strong Families.</p>
+          <p>Every generation. Every family member. Every contribution.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:ipfundo@gmail.com">ipfundo@gmail.com</a></li>
+            <li><a href="tel:+250781722038">+250 781 722 038</a></li>
+            <li>Nyarugunga, Kicukiro, Kigali, Rwanda</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> IPFUNDO IWACU Organization. All rights reserved.</span>
+        <span>Empowering Families. Connecting Generations.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
